@@ -1,0 +1,20 @@
+# Weaver — systemd timer (every 2 hours)
+#
+# Triggers weaver.service on the schedule below.
+# Runs at :00 past each even-numbered hour (UTC by default).
+#
+# To change the timezone, add to [Timer]:
+#   OnCalendar=*-*-* 00,02,04,06,08,10,12,14,16,18,20,22:00:00
+#   Persistent=true
+
+[Unit]
+Description=Weaver — run every 2 hours
+Requires=weaver.service
+
+[Timer]
+OnCalendar=*-*-* 00,02,04,06,08,10,12,14,16,18,20,22:00:00
+Persistent=true
+RandomizedDelaySec=60
+
+[Install]
+WantedBy=timers.target

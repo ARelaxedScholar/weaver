@@ -1,0 +1,44 @@
+# Weaver — systemd service (oneshot)
+#
+# Installation (adjust WEAVER_DIR to match your deployment path):
+#
+#   WEAVER_DIR=/opt/swagwatch/weaver
+#   sudo cp deploy/weaver.service   /etc/systemd/system/
+#   sudo cp deploy/weaver.timer     /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable weaver.timer
+#   sudo systemctl start weaver.timer
+#
+# Manual test:
+#   sudo systemctl start weaver
+
+[Unit]
+Description=Weaver — SwagWatch pSEO marketing bot (one-shot)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=no
+
+User=weaver
+Group=weaver
+
+WorkingDirectory=WEAVER_DIR_PLACEHOLDER
+Environment=PATH=WEAVER_DIR_PLACEHOLDER/.venv/bin:/usr/local/bin:/usr/bin
+ExecStart=WEAVER_DIR_PLACEHOLDER/.venv/bin/python -m weaver.main --run-once
+
+# ── Logging ────────────────────────────────────────────────
+StandardOutput=journal
+StandardError=journal
+JournalDirectory=weaver
+
+# ── Sandboxing ─────────────────────────────────────────────
+PrivateTmp=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=WEAVER_DIR_PLACEHOLDER
+
+[Install]
+WantedBy=multi-user.target
